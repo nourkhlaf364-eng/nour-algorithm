@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Algorithms Assignment</title>
+<style>
+    body {
+        font-family: Arial;
+        background: #f3f4f6;
+        text-align: center;
+    }
+
+    .card {
+        background: linear-gradient(135deg, #6a5cff, #a855f7);
+        color: white;
+        padding: 30px;
+        border-radius: 20px;
+        width: 350px;
+        margin: 50px auto;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    }
+
+    input {
+        padding: 10px;
+        width: 80%;
+        border-radius: 10px;
+        border: none;
+        margin-top: 20px;
+    }
+
+    button {
+        margin-top: 15px;
+        padding: 10px 20px;
+        border: none;
+        border-radius: 10px;
+        background: white;
+        color: #6a5cff;
+        font-weight: bold;
+        cursor: pointer;
+    }
+
+    .result {
+        margin-top: 20px;
+        background: white;
+        color: black;
+        padding: 10px;
+        border-radius: 10px;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <h2>Algorithms</h2>
+    <p>3rd Assignment</p>
+    <p>Created by: <b>Nour Khallaf</b></p>
+
+    <input type="text" id="uid" placeholder="Enter 9-digit ID">
+
+    <br>
+    <button onclick="solve()">Generate & Solve</button>
+
+    <div class="result" id="output"></div>
+</div>
+
+<script>
+function solve() {
+    let id = document.getElementById("uid").value;
+
+    if (id.length !== 9) {
+        alert("Enter exactly 9 digits!");
+        return;
+    }
+
+    // Step 1: duplicate
+    let doubled = id + id;
+
+    // Step 2: split into pairs
+    let pairs = doubled.match(/.{1,2}/g);
+
+    // Step 3: convert to numbers
+    let numbers = pairs.map(x => parseInt(x));
+
+    // Quick Sort
+    function quickSort(arr) {
+        if (arr.length <= 1) return arr;
+
+        let pivot = arr[0];
+        let left = arr.slice(1).filter(x => x <= pivot);
+        let right = arr.slice(1).filter(x => x > pivot);
+
+        return [...quickSort(left), pivot, ...quickSort(right)];
+    }
+
+    let sorted = quickSort(numbers);
+
+    document.getElementById("output").innerHTML =
+        "Pairs: " + pairs + "<br>" +
+        "Sorted (Quick Sort): " + sorted;
+}
+</script>
+
+</body>
+</html>
